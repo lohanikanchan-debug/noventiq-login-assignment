@@ -1,4 +1,5 @@
 import { Page, Locator } from '@playwright/test';
+import { validateCredentials } from '../test-data/loginData';
 
 export class LoginPage {
     readonly page: Page;
@@ -26,5 +27,11 @@ export class LoginPage {
     await this.password.fill(password);
     await this.loginButton.click();
   
+}
+async loginWithValidCredentials() {
+    await this.login(
+        validateCredentials.username,
+        validateCredentials.password
+    );
 }
 }
